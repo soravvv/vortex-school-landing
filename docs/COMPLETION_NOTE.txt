@@ -1,0 +1,53 @@
+VORTEX SCHOOL INDIA — React Landing Page
+Job ID: 4PolUjvEOo66EyH2QVT9
+Completed: 29 November 2026 (deadline 2 December 2026)
+Compensation: INR 926 (fixed, as agreed)
+
+GITHUB REPOSITORY
+https://github.com/soravvv/vortex-school-landing
+
+LIVE PREVIEW (Vercel)
+https://vortex-school-landing.vercel.app
+
+WHAT WAS DELIVERED
+- React 18 + Vite single-page app built from the supplied starter, using
+  function components and hooks only: Header, Hero, Benefits, Programs,
+  RegistrationForm (+ FormField), Faq and Footer, each with its own CSS Module.
+- Semantic HTML5, skip link, accessible mobile menu, mobile-first
+  Flexbox/Grid from brand tokens, supplied WebP/SVG assets imported via
+  relative paths.
+- Registration form integrated with the supplied local API: required name
+  (2-80), email syntax, program, explicit consent; handles 201 success,
+  400/422 "Please review the highlighted fields.", network/timeout errors;
+  duplicate submits prevented.
+- Airbnb React/JSX ESLint config (0 warnings) and 24 unit/component tests.
+- README, completed 25-case QA matrix (25/25 PASS), browser test log,
+  Lighthouse report and screenshots in docs/.
+
+TEST RESULTS
+- Chromium / Google Chrome 158: full functional run at 320, 375, 390, 768,
+  1024 and 1440px. No horizontal overflow, no console errors, no broken
+  requests.
+- Supplied API (run unchanged): valid 201, invalid 422, malformed 400; UI
+  success and API-unavailable states verified; exactly one POST on
+  double-click.
+- Firefox Developer Edition 162 and Safari 26.6.2: visual check of the live
+  page only.
+- Lighthouse mobile (live URL): Performance 100, Accessibility 100, Best
+  Practices 100, SEO 100.
+
+LOCAL-API LIMITATIONS
+- The supplied API is localhost-only. The live Vercel preview has no
+  registration server, so the form there runs in clearly labelled
+  local-only mode: it validates, shows a notice, sends nothing and says so.
+  Set VITE_REGISTRATION_API_URL to an approved HTTPS endpoint to go live.
+- During testing, port 8765 was taken by another program on the test machine,
+  so the unchanged server.py Handler was served on port 8766. The app's
+  default (and .env.example) remain the supplied 127.0.0.1:8765.
+
+OTHER NOTES
+- The desktop mock-up's overlapping hero text was not reproduced; FAQ is
+  included although the mock-up omits it; footer "Contact" leads to the
+  registration form because no contact details may be invented.
+- Not tested on physical phones; Firefox/Safari interaction and consoles
+  not tested.

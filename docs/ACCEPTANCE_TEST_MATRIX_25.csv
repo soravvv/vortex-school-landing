@@ -1,0 +1,26 @@
+Case_ID,Area,Scenario,Viewport_or_environment,Actual_result,Status_PASS_FAIL_BLOCKED,Evidence_reference,Tester_notes
+VT-01,Structure,Semantic header/nav/main/section/footer,1440,"header, nav (main + footer), main, section x5 (aria-labelledby), form, footer; single h1",PASS,docs/screenshots/chrome-desktop-1440.png,Lighthouse accessibility 100
+VT-02,Structure,Components separated and exported,code,"Header, Hero, Benefits, Programs, RegistrationForm (+FormField), Faq, Footer: one folder each with default export and CSS Module",PASS,src/components/,Airbnb ESLint: 0 warnings
+VT-03,Layout,Desktop reference alignment,1440,"Matches desktop_1440.png: header, mint hero card, 3 benefit cards, 3 program cards, form with 3 fields in a row, navy footer",PASS,docs/screenshots/chrome-desktop-1440.png,Mock-up's overlapping hero text deliberately not reproduced
+VT-04,Layout,Tablet content reflow,768,"Inline nav fits (ends at 736px); cards reflow to 3 columns; hero stacked",PASS,docs/screenshots/chrome-tablet-768.png,
+VT-05,Layout,Mobile reference alignment,390,"Matches mobile_390.png structure: compact header with menu button, stacked hero, full-width CTAs, stacked cards and form",PASS,docs/screenshots/chrome-mobile-390-hero.jpg,
+VT-06,Layout,No horizontal overflow,320,document width 320 = viewport; no element past the right edge,PASS,docs/screenshots/chrome-mobile-320-hero.jpg,
+VT-07,Layout,No horizontal overflow,375,document width 375 = viewport,PASS,Chromium 375x812 emulation,
+VT-08,Layout,No horizontal overflow,1440,document width 1440 = viewport (also checked 1024),PASS,docs/screenshots/chrome-desktop-1440.png,
+VT-09,Assets,WebP hero image and relative paths,all,"hero_learning.webp (8.5 KB) imported relatively and fingerprinted by Vite; every request 200; no broken images",PASS,Network log (production build),
+VT-10,Assets,Meaningful image alternatives,all,"Logo alt 'Vortex School home'; hero alt describes the dashboard illustration; decorative benefit icons alt=''",PASS,Source + Lighthouse accessibility 100,
+VT-11,Navigation,Skip link keyboard usable,keyboard,"First Tab focuses 'Skip to main content' (visible at top); Enter moves focus to <main id=main>",PASS,Chromium 390px,
+VT-12,Navigation,Menu opens/closes and aria-expanded,390,"Enter opens (aria-expanded=true), Tab reaches links with visible focus ring, Escape closes and returns focus to the toggle",PASS,docs/screenshots/chrome-mobile-390-menu-open.jpg,Also covered by Header.test.jsx
+VT-13,Navigation,Menu closes on selection,390,"Choosing 'Programs' closes the menu (aria-expanded=false) and scrolls to #programs",PASS,Chromium 390px,
+VT-14,Form,Required full name validation,390,"Empty → 'Enter your full name.'; 1 or 81+ chars → length message; focus on the field",PASS,docs/screenshots/chrome-mobile-390-form-errors.jpg,
+VT-15,Form,Email syntax validation,390,"'learner@example' → 'Enter an email address in the format name@example.com.'; focus moved to email",PASS,Chromium 390px + validation.test.js,
+VT-16,Form,Program dropdown required,390,No selection → 'Choose a program of interest.',PASS,docs/screenshots/chrome-mobile-390-form-errors.jpg,
+VT-17,Form,Consent required,390,Unticked → 'Tick the box to agree to be contacted.'; nothing sent,PASS,docs/screenshots/chrome-mobile-390-form-errors.jpg,
+VT-18,Form,POST success and feedback,API,"Supplied server.py (run unchanged on 127.0.0.1:8766 because 8765 was in use on the test machine): OPTIONS 204 then POST 201; approved success message shown and focused",PASS,docs/screenshots/chrome-mobile-390-api-success-201.jpg,
+VT-19,Form,Server validation error feedback,API,"Real API returns 422 for invalid fields and 400 for bad JSON (curl). The UI maps 400/422 to 'Please review the highlighted fields.' and keeps input (RegistrationForm.test.jsx). Client validation blocks the same inputs first, so the browser UI never reaches a 422.",PASS,curl + component test,
+VT-20,Form,Prevent duplicate submits,API,"Two clicks in the same tick sent exactly one POST (network log); button disabled with 'Submitting…' while in flight",PASS,Chromium network log + RegistrationForm.test.jsx,
+VT-21,Quality,No console errors,Chrome,Zero console messages on dev and production builds at all widths,PASS,Chromium console,Google Chrome 158.0.8127.88 / Claude browser pane
+VT-22,Quality,No broken requests,Network,"Production: document, JS, CSS and WebP all 200; with the API stopped the form shows the 'couldn't reach' message (handled, not broken)",PASS,docs/screenshots/chrome-mobile-390-api-unavailable.jpg,
+VT-23,Quality,Firefox responsive smoke,Firefox,"Firefox Developer Edition 162.0 (macOS): live page renders correctly at desktop width. Visual check only; interaction and console not tested",PASS,docs/screenshots/firefox-desktop.jpg,Visual smoke only
+VT-24,Quality,Safari responsive smoke,Safari,"Safari 26.6.2 (macOS): live page renders correctly at desktop width. Visual check only; interaction and console not tested",PASS,docs/screenshots/safari-desktop.jpg,Visual smoke only
+VT-25,Delivery,Build and README verified,repo,"npm run check: lint 0 warnings, 24/24 tests, build OK (JS 53 KB gzip). README covers setup, components, CSS Modules, API config, dependencies, testing",PASS,README.md,Lighthouse mobile 100/100/100/100 (docs/lighthouse)
