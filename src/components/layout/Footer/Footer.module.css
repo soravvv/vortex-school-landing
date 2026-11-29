@@ -1,0 +1,80 @@
+.footer {
+  /* Dark background: switch the focus ring to mint for contrast. */
+  --color-focus: var(--color-mint);
+
+  margin-top: var(--section-gap);
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.inner {
+  composes: container from '../../../styles/layout.module.css';
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-7);
+}
+
+.brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+
+.brandName {
+  text-transform: uppercase;
+}
+
+.dot {
+  color: var(--color-mint);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* "Programs | Privacy | Contact" — dividers drawn before items 2 and 3. */
+.links li + li::before {
+  content: '|';
+  margin-inline: var(--space-3);
+  color: var(--color-on-dark-muted);
+}
+
+.link {
+  display: inline-block;
+  padding: var(--space-2) 0;
+  border: 0;
+  background: none;
+  color: var(--color-on-dark-muted);
+  font-size: var(--font-size-base);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link:hover,
+.link[aria-expanded='true'] {
+  color: var(--color-white);
+  text-decoration: underline;
+}
+
+.privacy {
+  max-width: 40rem;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 0.08);
+}
+
+.privacy[hidden] {
+  display: none;
+}
+
+.copyright {
+  color: var(--color-on-dark-muted);
+  font-size: var(--font-size-sm);
+}

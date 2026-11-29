@@ -1,0 +1,174 @@
+.header {
+  position: sticky; /* also the positioning context for the mobile menu */
+  top: 0;
+  z-index: 10;
+  background: var(--color-white);
+  box-shadow: 0 1px 0 var(--color-border);
+}
+
+.inner {
+  composes: container from '../../../styles/layout.module.css';
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+}
+
+.brand {
+  display: inline-flex;
+  border-radius: var(--radius-sm);
+}
+
+.brand img {
+  width: auto;
+  height: 40px;
+}
+
+/* ---- Menu button: three bars that become an X ---- */
+
+.menuToggle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-mint);
+  color: var(--color-navy);
+  cursor: pointer;
+}
+
+.menuIcon,
+.menuIcon::before,
+.menuIcon::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.menuIcon {
+  position: relative;
+}
+
+.menuIcon::before,
+.menuIcon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.menuIcon::before {
+  top: -6px;
+}
+
+.menuIcon::after {
+  top: 6px;
+}
+
+.menuToggle[aria-expanded='true'] .menuIcon {
+  background: transparent;
+}
+
+.menuToggle[aria-expanded='true'] .menuIcon::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menuToggle[aria-expanded='true'] .menuIcon::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ---- Link list: dropdown panel on phones ---- */
+
+.list {
+  display: none; /* hidden links are also removed from the tab order */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--space-2) var(--gutter) var(--space-5);
+  list-style: none;
+  background: var(--color-white);
+  box-shadow: 0 16px 24px rgb(23 45 60 / 0.08);
+}
+
+.listOpen {
+  display: flex;
+}
+
+.link {
+  display: block;
+  padding: var(--space-3) 0;
+  color: var(--color-navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-blue);
+}
+
+.ctaItem {
+  margin-top: var(--space-3);
+}
+
+.ctaItem a {
+  width: 100%;
+}
+
+/* ---- Inline navigation from tablet up ---- */
+
+@media (min-width: 768px) {
+  .brand img {
+    height: 48px;
+  }
+
+  .menuToggle {
+    display: none;
+  }
+
+  .list {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-6);
+    padding: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .link {
+    padding: var(--space-2) 0;
+    font-size: var(--font-size-lg);
+    font-weight: 400;
+  }
+
+  .ctaItem {
+    margin: 0 0 0 var(--space-5);
+  }
+
+  .ctaItem a {
+    width: auto;
+    min-width: 8.25rem;
+  }
+}
+
+/* Full-size logo and roomier links once there is space for them. */
+@media (min-width: 1024px) {
+  .brand img {
+    height: 52px;
+  }
+
+  .list {
+    gap: var(--space-7);
+  }
+
+  .ctaItem {
+    margin-left: var(--space-6);
+  }
+}
